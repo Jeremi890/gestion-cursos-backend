@@ -1,6 +1,42 @@
 @GestionCursos.Api_HostAddress = http://localhost:5076
 
-GET {{GestionCursos.Api_HostAddress}}/weatherforecast/
+# 1. Obtener todos los cursos
+GET {{GestionCursos.Api_HostAddress}}/api/cursos
 Accept: application/json
+
+###
+
+# 2. Obtener un curso por su Id
+GET {{GestionCursos.Api_HostAddress}}/api/cursos/1
+Accept: application/json
+
+###
+
+# 3. Crear un nuevo curso (asigna automáticamente el Id 4)
+POST {{GestionCursos.Api_HostAddress}}/api/cursos
+Content-Type: application/json
+
+{
+  "nombre": "Pruebas Unitarias con xUnit",
+  "docente": "Ing. Sofía Ramírez",
+  "activo": true
+}
+
+###
+
+# 4. Actualizar un curso existente por su Id
+PUT {{GestionCursos.Api_HostAddress}}/api/cursos/4
+Content-Type: application/json
+
+{
+  "nombre": "Pruebas Unitarias y de Integración con xUnit",
+  "docente": "Ing. Sofía Ramírez",
+  "activo": false
+}
+
+###
+
+# 5. Eliminar un curso por su Id
+DELETE {{GestionCursos.Api_HostAddress}}/api/cursos/4
 
 ###
